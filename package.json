@@ -15,7 +15,7 @@
     "bootstrap": "^5.3.8",
     "concurrently": "^10.0.6",
     "cors": "^2.8.6",
-    "express": "^5.2.1",
+    "express": "^5.3.0",
     "irestore": "^1.2.1",
     "path": "^0.12.7",
     "react": "^19.3.1",
