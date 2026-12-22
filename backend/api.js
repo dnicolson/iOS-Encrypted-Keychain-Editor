@@ -4,12 +4,9 @@ import plist from 'simple-plist';
 import IRestore from 'irestore';
 import tmp from 'tmp';
 import path from 'path';
-import cors from 'cors';
 
-const port = 0;
 const app = express();
 
-app.use(cors());
 app.use(express.json());
 
 app.use(function (req, res, next) {
@@ -126,6 +123,4 @@ app.post('/update', async (req, res) => {
   tempDir.removeCallback();
 });
 
-const server = app.listen(port, () => {
-  fs.writeFileSync('port.ts', `export default ${server.address().port};`);
-});
+export default app

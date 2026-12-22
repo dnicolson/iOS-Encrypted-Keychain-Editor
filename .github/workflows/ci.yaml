@@ -29,8 +29,5 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Create backend port stub
-        run: echo 'export default 0' > backend/port.ts
-
       - name: Build
         run: npm run build

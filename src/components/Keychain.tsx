@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, type ReactElement } from 'react';
 import Modal from 'react-modal';
 import axios, { AxiosError } from 'axios';
 import Table from './Table';
-import port from '../../backend/port';
 
 export interface KeychainItem extends Record<string, string | number | undefined> {
   agrp: string;
@@ -107,7 +106,7 @@ function Keychain({ backupPath, password, backButton, onDecrypted }: KeychainPro
       let response;
       try {
         response = await axios.post(
-          `http://localhost:${port}/decrypt`,
+          '/api/decrypt',
           {
             path: backupPath,
             password: password,
@@ -201,7 +200,7 @@ function Keychain({ backupPath, password, backButton, onDecrypted }: KeychainPro
     let response;
     try {
       response = await axios.post(
-        `http://localhost:${port}/update`,
+        '/api/update',
         {
           path: backupPath,
           password: password,
