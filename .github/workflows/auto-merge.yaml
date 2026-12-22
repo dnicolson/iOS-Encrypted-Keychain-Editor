@@ -1,26 +1,31 @@
-name: Auto-merge PRs
+name: Auto-merge Dependabot PRs
 
 on:
-  pull_request_target:
-    branches:
-      - main
+  workflow_run:
+    workflows:
+      - CI
     types:
-      - opened
-      - reopened
-      - synchronize
-      - ready_for_review
+      - completed
+
+permissions:
+  contents: read
 
 jobs:
   auto-merge:
-    if: ${{ github.event.pull_request.draft == false }}
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pull-requests: write
     steps:
-      - name: Enable auto-merge
+      - name: Merge the tested commit
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --auto --squash
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: gh pr merge "$HEAD_BRANCH" --repo "$GH_REPO" --squash --match-head-commit "$TESTED_SHA"
